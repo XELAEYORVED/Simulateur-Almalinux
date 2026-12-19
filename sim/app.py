@@ -34,9 +34,11 @@ class App(object):
         nval = sum(1 for e in ETAPES if self.progress.validated(e["num"]))
         last = d["examens"][-1]["note"] if d["examens"] else None
         self.write(ui.dim("   Simulateur d'examen de labo Linux — AlmaLinux 10 — rien n'est modifié sur ta vraie machine"))
-        self.write("   Roadmap : %s %d/14 étapes   │   Dernière note : %s   │   Erreurs notées : %d\n" % (
+        self.write("   Roadmap : %s %d/14 étapes   │   Dernière note : %s   │   Erreurs notées : %d" % (
             ui.green("█" * nval) + ui.dim("░" * (14 - nval)), nval, ("%.2f/20" % last) if last is not None else "—",
             len(d["erreurs"])))
+        if self.progress.persist:
+            self.write(ui.dim("   💾 Sauvegarde automatique : %s" % P.BASE) + "\n")
 
     def choose_variant(self):
         self.write("   1) GR1     2) GR2     3) Aléatoire (valeurs et variantes mélangées)")

@@ -168,6 +168,8 @@ class Roadmap(object):
         ok = score >= SEUIL
         self.progress.record_step(n, score, ok)
         self.write(ui.titre("RÉSULTAT DE L'ÉTAPE %d : %d %%" % (n, score), ui.green if ok else ui.red))
+        if self.progress.persist:
+            self.write(ui.dim("💾 Résultat enregistré dans ta progression."))
         if ok:
             self.write(ui.green("✅ Étape validée !") + (" L'étape %d est débloquée." % (n + 1) if n < 13 else
                                                         " 🎉 Roadmap terminée : l'examen SANS assistance est débloqué."))

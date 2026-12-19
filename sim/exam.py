@@ -284,6 +284,8 @@ class ExamSession(object):
         if oral:
             self.write(ui.bold("\nOral : %d / %d preuves correctes." % oral))
         self.write(ui.dim("Temps total : %s" % fmt_duration(self.elapsed())))
+        if self.progress.persist and self.mode in ("assist", "sans", "mission"):
+            self.write(ui.dim("💾 Note enregistrée dans ta progression (menu 6)."))
         for l in lignes:
             self.progress.record_mission(l["num"], l["score"])
             if l["status"] != "ok":
